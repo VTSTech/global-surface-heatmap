@@ -1,0 +1,15 @@
+[Unit]
+Description=Serve surface heatmap output on port 8090
+After=network.target
+
+[Service]
+Type=simple
+# EDIT these lines: your username and install path
+User=pi
+WorkingDirectory=/home/pi/surface-heatmap/output
+ExecStart=/usr/bin/python3 -m http.server 8090 --bind 0.0.0.0
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

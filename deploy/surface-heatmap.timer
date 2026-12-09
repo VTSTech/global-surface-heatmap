@@ -1,0 +1,12 @@
+[Unit]
+Description=Run surface heatmap cycle every 20 minutes
+
+[Timer]
+# :06/:26/:46 - full-disk scans for the slot ending ~5 min earlier are on
+# AWS by then (GOES full disk starts at :x0 and ends at :x9:52)
+OnCalendar=*-*-* *:06,26,46:00
+Persistent=false
+AccuracySec=15s
+
+[Install]
+WantedBy=timers.target
