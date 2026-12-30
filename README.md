@@ -28,6 +28,13 @@ it has no cloud detail and is feathered in under the satellite layers,
 which always win where they have coverage. Set `GFS_FILL = False` in
 `config.py` for satellite-only rendering.
 
+The GFS fill needs the ecCodes C library: the `eccodes` PyPI package is
+only the Python bindings, so `requirements.txt` pins `eccodeslib` too
+(the wheel that actually carries the native library, for x64 and
+Raspberry Pi aarch64 alike). If the library ever fails to import, the
+pipeline logs it and continues without the fill - and the ☁ cloud
+toggle hides itself, since the ground view can't be built.
+
 ## Quickstart (any Debian/Ubuntu box)
 
 ```bash

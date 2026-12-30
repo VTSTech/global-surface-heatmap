@@ -2,4 +2,10 @@ numpy
 netCDF4
 pyproj
 pillow
-eccodes
+# GFS gap-fill needs the ecCodes C library. The `eccodes` package is only
+# the Python bindings: the native library ships separately in `eccodeslib`
+# (platform wheels incl. linux aarch64 for Raspberry Pi). Some package
+# indexes resolve `eccodes` to builds that do NOT pull eccodeslib in, so
+# declare both explicitly and pin the pair proven together (VM + Pi):
+eccodes==2.50.0
+eccodeslib==2.50.0.34

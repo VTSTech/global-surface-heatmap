@@ -19,6 +19,14 @@ if [ ! -x .venv/bin/pip ]; then
 fi
 .venv/bin/pip install -q -r requirements.txt
 
+# pip "already satisfied" says nothing about whether the ecCodes native
+# library actually loads - verify the import, not the install
+if ! .venv/bin/python -c "import eccodes" 2>/dev/null; then
+    echo "WARNING: the ecCodes library failed to import - GFS gap-fill" >&2
+    echo "  will be disabled (map still renders, cloud toggle hidden)." >&2
+    echo "  Fix: .venv/bin/pip install --force-reinstall eccodeslib" >&2
+fi
+
 echo "dependencies OK - running one cycle now (takes ~1-4 min)..."
 mkdir -p /dev/shm/surface-heatmap 2>/dev/null || true
 .venv/bin/python -m surface_heatmap
